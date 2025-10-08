@@ -1,15 +1,20 @@
 #!/usr/bin/env pypy
 
+from __future__ import absolute_import
+from __future__ import print_function
 import random
 import math
 import argparse
-import cPickle as pickle
+import six.moves.cPickle as pickle
 import logging
 import os
 import sys
 import re
 import colorsys
 from xml.dom.minidom import parse
+from six.moves import map
+from six.moves import range
+from six.moves import zip
 
 try:
     import Image
@@ -125,7 +130,7 @@ class RenderSnowflake(object):
             #scheme = Colorful(self.lattice)
         msg = "Saving %s..." % fn
         log(msg)
-        content = str.join('', [str.join('', map(chr, scheme(cell))) for cell in self.cells])
+        content = b''.join([bytes(scheme(cell)) for cell in self.cells])
         img = Image.new("RGB", (self.lattice.size, self.lattice.size))
         img.frombytes(content)
         del content
@@ -140,6 +145,6 @@ class RenderSnowflake(object):
         if resize:
             y_sz = int(round((resize / float(img.size[0])) * img.size[1]))
             if y_sz != resize:
-                print "WARNING: image after resize is not square."
+                print("WARNING: image after resize is not square.")
             img = img.resize((resize, resize))
         img.save(fn)

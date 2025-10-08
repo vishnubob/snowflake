@@ -1,10 +1,11 @@
 #!/usr/bin/python
 
+from __future__ import absolute_import
 import boto
 from boto.sqs.message import Message
 import boto.ec2
 import os
-import cPickle as pickle
+import six.moves.cPickle as pickle
 import subprocess
 import shlex
 

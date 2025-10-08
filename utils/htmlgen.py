@@ -1,5 +1,7 @@
 #!/usr/bin/env pypy
-import cPickle as pickle
+from __future__ import absolute_import
+from __future__ import print_function
+import six.moves.cPickle as pickle
 import os
 import Image
 from snowflake import *
@@ -34,9 +36,9 @@ class ExampleTable(object):
         return self._cache[name]
 
     def add_example(self, name):
-        print "Processing %s..." % name
+        print("Processing %s..." % name)
         env = self.get(name)
-        env_keys = env.keys()
+        env_keys = list(env.keys())
         env_keys.sort()
         #caption = "%s=%s %s=%s" % (env_keys[1], env[env_keys[1]],env_keys[2], env[env_keys[2]])      
         caption = ["%s = %s" % (key, env[key]) for key in env_keys]

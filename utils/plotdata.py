@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 
+from __future__ import absolute_import
 import argparse
 import os
+from six.moves import map
 
 # matplotlib
 PLOTS_ENABLED = True
@@ -57,7 +59,7 @@ def get_cli():
 
     parser.set_defaults(**DEFAULTS)
     args = parser.parse_args()
-    args.name = str.join('', map(str.lower, args.name))
+    args.name = str.join('', list(map(str.lower, args.name)))
     return args
 
 if __name__ == "__main__":

@@ -1,9 +1,11 @@
 #!/usr/bin/env pypy
 
+from __future__ import absolute_import
+from __future__ import print_function
 import random
 import math
 import argparse
-import cPickle as pickle
+import six.moves.cPickle as pickle
 import logging
 import os
 import sys
@@ -12,6 +14,10 @@ import colorsys
 import bisect
 import operator
 from xml.dom.minidom import parse
+from six.moves import filter
+from six.moves import map
+from six.moves import range
+from six.moves import zip
 
 InkscapePath = "/Applications/Inkscape.app/Contents/Resources/bin/inkscape"
 
@@ -131,8 +137,8 @@ class CrystalEnvironment(dict):
         # initial diffusion
         self["gamma"] = 0.5
 
-	def _init_special(self):
-		pass
+    def _init_special(self):
+        pass
 
 class RenderMovie(object):
     def __init__(self, name):
@@ -187,7 +193,7 @@ class LatticeReplay(object):
         if self.current_frame != idx or not self.current_replay:
             self.current_frame = idx
             fn = self.replays[self.current_frame]
-            print "loading", fn
+            print("loading", fn)
             f = open(fn)
             self.current_replay = pickle.load(f)
         offset = self.current_replay[0][0]
@@ -195,7 +201,7 @@ class LatticeReplay(object):
 
     def scan_replays(self):
         replays = []
-        fn_re = re.compile("cell_log_(\d+).pickle")
+        fn_re = re.compile(r"cell_log_(\d+).pickle")
         for fn in os.listdir('.'):
             m = fn_re.search(fn)
             if m:
@@ -259,7 +265,7 @@ class CrystalLattice(object):
     def get_neighbors(self, xy):
         (x, y) = xy
         nlist = [(x, y + 1), (x, y - 1), (x - 1, y), (x + 1, y), (x - 1, y - 1), (x + 1, y + 1)]
-        nlist = map(self._cell_index, filter(self._xy_ok, nlist))
+        nlist = list(map(self._cell_index, list(filter(self._xy_ok, nlist))))
         res = tuple([self.cells[nidx] for nidx in nlist if self.cells[nidx] != None])
         return res
 
@@ -349,7 +355,7 @@ class CrystalLattice(object):
         txt = ''
         txt += str.join(',', self.LogHeader) + '\n'
         for row in self.datalog:
-            txt += str.join(',', map(str, row)) + '\n'
+            txt += str.join(',', list(map(str, row))) + '\n'
         f.write(txt)
 
     def write_celllog(self):
@@ -644,7 +650,7 @@ def potrace(svgfn, fn, turd=None, size=None):
     if turd != None:
         cmd.extend(["-t", str(turd)])
     if size != None:
-        sz = map(str, size)
+        sz = list(map(str, size))
         cmd.extend(["-W", sz[0], "-H", sz[1]])
     cmd.extend(["-o", svgfn, fn])
     cmd = str.join(' ', cmd)

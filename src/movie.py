@@ -1,3 +1,5 @@
+from __future__ import print_function
+from six.moves import zip
 class RenderMovie(object):
     def __init__(self, name):
         self.name = name
@@ -51,7 +53,7 @@ class LatticeReplay(object):
         if self.current_frame != idx or not self.current_replay:
             self.current_frame = idx
             fn = self.replays[self.current_frame]
-            print "loading", fn
+            print("loading", fn)
             f = open(fn)
             self.current_replay = pickle.load(f)
         offset = self.current_replay[0][0]
@@ -59,7 +61,7 @@ class LatticeReplay(object):
 
     def scan_replays(self):
         replays = []
-        fn_re = re.compile("cell_log_(\d+).pickle")
+        fn_re = re.compile(r"cell_log_(\d+).pickle")
         for fn in os.listdir('.'):
             m = fn_re.search(fn)
             if m:

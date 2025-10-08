@@ -15,6 +15,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 """
+from six.moves import range
 
 """todo:
 
@@ -25,15 +26,8 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 """
 
-# excuse this - i'm on 2.2 here
-try:
-	True
-except NameError:
-	True = 1 == 1
-	False = 1 == 0
-
 def tuples2points(ts):
-	return map(lambda t: Point(*t), ts)
+	return [Point(*t) for t in ts]
 
 class Point(object):
 	"A point. Actually a somewhat general vector, but never mind. Implements more behaviour than it strictly needs to."
@@ -49,6 +43,8 @@ class Point(object):
 		return Point((self.x * factor), (self.y * factor))
 	def __div__(self, factor):
 		return Point((self.x / factor), (self.y / factor))
+	def __truediv__(self, factor):
+		return Point((self.x / factor), (self.y / factor))
 	def __neg__(self):
 		return Point(-(self.x), -(self.y))
 	def __abs__(self):
@@ -62,11 +58,23 @@ class Point(object):
 		return (self.x ** 2) + (self.y ** 2)
 	def __hash__(self):
 		return hash(self.x) ^ hash(self.y)
-	def __cmp__(self, other):
+	def __lt__(self, other):
 		"This is a pretty arbitrary order, but i'm told i have to have one."
-		d = cmp(self.x, other.x)
-		if (d == 0): d = cmp(self.y, other.y)
-		return d
+		if self.x < other.x:
+			return True
+		if self.x > other.x:
+			return False
+		return self.y < other.y
+	def __le__(self, other):
+		return self == other or self < other
+	def __eq__(self, other):
+		return self.x == other.x and self.y == other.y
+	def __ne__(self, other):
+		return not self == other
+	def __gt__(self, other):
+		return not self <= other
+	def __ge__(self, other):
+		return not self < other
 	def __iter__(self):
 		"A bit of a funny method, this; the idea is to make it possible to do tuple(p)."
 		# if you have a python which supports generators (unlike me), uncomment these lines and comment out or delete the last line
@@ -74,6 +82,8 @@ class Point(object):
 		# yield self.y
 		return iter((self.x, self.y))
 	def __nonzero__(self):
+		return (self.x != 0.0) and (self.y != 0.0)
+	def __bool__(self):
 		return (self.x != 0.0) and (self.y != 0.0)
 	def __str__(self):
 		return "(" + str(self.x) + "," + str(self.y) + ")"

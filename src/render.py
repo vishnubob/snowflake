@@ -1,3 +1,5 @@
+from six.moves import map
+from six.moves import zip
 def check_basecut(svgfn):
     # ensure there is only one path
     svg = parse(svgfn)
@@ -39,7 +41,7 @@ def potrace(svgfn, fn, turd=None, size=None):
     if turd != None:
         cmd.extend(["-t", str(turd)])
     if size != None:
-        sz = map(str, size)
+        sz = list(map(str, size))
         cmd.extend(["-W", sz[0], "-H", sz[1]])
     cmd.extend(["-o", svgfn, fn])
     cmd = str.join(' ', cmd)

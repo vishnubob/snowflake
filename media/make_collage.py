@@ -1,8 +1,11 @@
 #!/usr/bin/env python
 
+from __future__ import absolute_import
+from __future__ import print_function
 import random
 import argparse
 from PIL import Image
+from six.moves import map
 
 random.seed("i am a big purple potato")
 
@@ -15,10 +18,10 @@ parser.add_argument('images', nargs='+')
 args = parser.parse_args()
 
 n = len(args.images)
-print 'reading %d images: %r' % (n, args.images)
+print('reading %d images: %r' % (n, args.images))
 
 if args.grid:
-    (grid_width, grid_height) = map(int, args.grid.split('x'))
+    (grid_width, grid_height) = list(map(int, args.grid.split('x')))
 else:
     (grid_width, grid_height) = n, 1
 
@@ -42,7 +45,7 @@ for path in args.images:
         upper_pad = (new_width - target_size) / 2
         image = image.crop((0, upper_pad, target_size, upper_pad + target_size))
     (new_width, new_height) = image.size
-    print "(%s x %s) -> (%s x %s)" % (width, height, new_width, new_height)
+    print("(%s x %s) -> (%s x %s)" % (width, height, new_width, new_height))
     images.append(image)
 
 collage = Image.new('RGB', (target_size * grid_width, target_size * grid_height))

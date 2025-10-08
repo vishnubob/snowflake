@@ -1,3 +1,4 @@
+from __future__ import absolute_import
 import logging
 import math
 import os
@@ -17,6 +18,6 @@ def log_output(name):
     logger = logging.getLogger()
     logger.addHandler(foh)
 
-from curves import *
-from graphics import *
-from engine import *
+from .curves import *
+from .graphics import *
+from .engine import *
