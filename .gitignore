@@ -1,31 +1,56 @@
-*.png
-*.bmp
-*.dill
-*.dxf
-*.eps
-*.gcode
-*.pdf
-*.pgm
-*.pickle
-*.pyc
-*.stl
-*.ttf
-*.txt
-*.zip
-*egg-info*
-.*.sw?
-.*DS*
-._*
-build
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
 build/
+develop-eggs/
 dist/
-env
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
 env/
-ez_setup.py
-media/snowflake_laser.mov
-sctk.egg-info/
-snowflakes.html
-src/etc
-tags
-tarpit/
-web
+ENV/
+
+# Snowflake Output Directories
+# These are created when running the snowflake generator
+demo/
+test/
+test_*/
+python/
+*.pickle
+*.log
+
+# Test output
+tests/test_output/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*~

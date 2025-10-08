@@ -1,12 +1,16 @@
 #!/usr/bin/env python
 
+from __future__ import absolute_import
 import re
 import os
-from splines import *
+from .splines import *
 from bisect import bisect_left
 import random
 import math
 import sys
+from six.moves import map
+from six.moves import range
+from six.moves import zip
 
 # matplotlib
 PLOTS_ENABLED = True
@@ -37,9 +41,9 @@ class Interpolate(object):
         y_list = new_y
         if any(y - x <= 0 for x, y in zip(x_list, x_list[1:])):
             raise ValueError("x_list must be in strictly ascending order!")
-        x_list = self.x_list = map(float, x_list)
-        y_list = self.y_list = map(float, y_list)
-        intervals = zip(x_list, x_list[1:], y_list, y_list[1:])
+        x_list = self.x_list = list(map(float, x_list))
+        y_list = self.y_list = list(map(float, y_list))
+        intervals = list(zip(x_list, x_list[1:], y_list, y_list[1:]))
         self.slopes = [(y2 - y1)/(x2 - x1) for x1, x2, y1, y2 in intervals]
 
     def __getitem__(self, x):
@@ -78,7 +82,7 @@ class Curve(object):
         knots = []
         for xy in zip(self.xlist, self.ylist):
             knots.append(xy)
-        self.curve = Interpolate(*zip(*self.build_spline(knots)))
+        self.curve = Interpolate(*list(zip(*self.build_spline(knots))))
 
     def __getitem__(self, x):
         x %= (self.steps - 1)
@@ -129,7 +133,7 @@ class NameCurve(object):
         self.steps = steps
         if pause == None:
             self.pause = self.steps * .15
-        self.name = str.join('', re.split("\s+", name.lower()))
+        self.name = str.join('', re.split(r"\s+", name.lower()))
         self.name_consonants = str.join('', [ch for ch in self.name if ch not in self.Vowels])
         self.name_vowels = str.join('', [ch for ch in self.name if ch in self.Vowels])
         assert self.name_consonants and self.name_vowels
@@ -174,8 +178,8 @@ class NameCurve(object):
         for coef in self.coefs_consonants:
             kc.append((csteps, coef))
             csteps += self.step_consonants
-        self.hum_curve = Interpolate(*zip(*self.build_spline(kc)), squelch=5)
-        self.temp_curve = Interpolate(*zip(*self.build_spline(kv)), squelch=5)
+        self.hum_curve = Interpolate(*list(zip(*self.build_spline(kc))), squelch=5)
+        self.temp_curve = Interpolate(*list(zip(*self.build_spline(kv))), squelch=5)
 
     def run_graph(self):
         mod = os.path.splitext(__file__)[0] + '.py'

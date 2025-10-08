@@ -1,3 +1,5 @@
+from __future__ import absolute_import
+from __future__ import print_function
 import os
 from snowflake import *
 
@@ -16,10 +18,10 @@ for beta_val in steps(0.8, 1.2, 0.05):
 		ifn = (base_fn % cnt) + ".bmp"
 		lfn = (base_fn % cnt) + ".pickle"
 		if os.path.exists(lfn):
-			print "Found %s, skipping..." % ifn
+			print("Found %s, skipping..." % ifn)
 			cnt += 1
 			continue
-		print beta_val
+		print(beta_val)
 		env = CrystalEnvironment()
 		env["beta"] = beta_val
 		env["gamma"] = gamma_val

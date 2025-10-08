@@ -1,8 +1,11 @@
 #!/usr/bin/env pypy
 
+from __future__ import absolute_import
+from __future__ import print_function
 import os
 import sys
 from sfgen import *
+from six.moves import map
 
 def ensure_python():
     # pylab doesn't play well with pypy
@@ -13,7 +16,7 @@ def ensure_python():
         logging.warning(msg)
         args = ["/usr/local/bin/python", "python"] + sys.argv
         #os.execlp("/usr/bin/env", *args)
-        print args
+        print(args)
         os.execlp(*args)
 
 
@@ -37,7 +40,7 @@ def get_cli():
 
     parser.set_defaults(**SNOWFLAKE_DEFAULTS)
     args = parser.parse_args()
-    args.name = str.join('', map(str.lower, args.name))
+    args.name = str.join('', list(map(str.lower, args.name)))
     args.target_size = None
     if args.width and args.height:
         args.target_size = (args.width, args.height)
